@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Lumé Beauty Studio",
+  title: "Lumé Beauty Studio | Belleza y bienestar",
   description:
-    "Un espacio dedicado a tu belleza y bienestar. Descubre nuestros servicios de cuidado personal.",
+    "Descubre nuestros servicios de uñas, pestañas, cejas y cuidado facial. Un espacio dedicado a tu belleza.",
 };
 
 export default function RootLayout({
@@ -14,7 +29,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body
+        className={`${cormorant.variable} ${manrope.variable} antialiased`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

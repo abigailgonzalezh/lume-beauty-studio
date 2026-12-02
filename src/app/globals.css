@@ -1,21 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #302723;
+  /* Brand colors */
+  --brand-ivory: #f8f3ed;
+  --brand-blush: #e5d1c5;
+  --brand-rose: #c09885;
+  --brand-taupe: #817064;
+  --brand-espresso: #302723;
+  --brand-white: #ffffff;
+
+  /* Semantic colors */
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-espresso);
+  --primary: var(--brand-espresso);
+  --primary-foreground: var(--brand-white);
+  --secondary: var(--brand-blush);
+  --accent: var(--brand-rose);
+  --muted: #66564c;
 }
 
 @theme inline {
+  /* Brand colors */
+  --color-ivory: var(--brand-ivory);
+  --color-blush: var(--brand-blush);
+  --color-rose: var(--brand-rose);
+  --color-taupe: var(--brand-taupe);
+  --color-espresso: var(--brand-espresso);
+
+  /* Semantic colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+
+  /* Typography */
+  --font-heading: var(--font-cormorant);
+  --font-body: var(--font-manrope);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  line-height: 1.15;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--brand-blush);
+  color: var(--brand-espresso);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-espresso);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
