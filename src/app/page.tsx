@@ -2,43 +2,56 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Logo } from "@/components/ui/Logo";
+import { siteConfig } from "@/config/site";
 
 export default function Home() {
   return (
     <main>
-      <Section id="inicio">
+      {/* Hero preview */}
+      <Section
+        id="inicio"
+        className="flex min-h-[calc(100svh-6rem)] items-center"
+      >
         <Container>
-          <div className="mb-12 text-center">
-            <Logo />
-          </div>
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="font-body text-xs font-semibold uppercase tracking-[0.35em] text-muted">
+              {siteConfig.name}
+            </span>
 
-          <SectionHeading
-            eyebrow="Design System"
-            title="Nuestros componentes"
-            description="Página temporal para validar los componentes reutilizables de Lumé Beauty Studio."
-          />
+            <h1 className="mt-8 font-heading text-6xl font-medium md:text-8xl">
+              Tu belleza,
+              <br />
+              <span className="italic">tu esencia.</span>
+            </h1>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Button>Reservar cita</Button>
+            <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-muted">
+              {siteConfig.description}
+            </p>
 
-            <Button variant="outline" href="#servicios">
-              Ver servicios
-            </Button>
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <Button href="#contacto" size="lg">
+                Reservar cita
+              </Button>
 
-            <Button variant="secondary">
-              Conoce más
-            </Button>
-          </div>
+              <Button
+                href="#servicios"
+                variant="outline"
+                size="lg"
+              >
+                Ver servicios
+              </Button>
+            </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
+            {siteConfig.isDemo && (
+              <p className="mt-6 text-xs text-muted">
+                Demostración comercial
+              </p>
+            )}
           </div>
         </Container>
       </Section>
 
+      {/* Services preview */}
       <Section id="servicios" variant="white">
         <Container>
           <SectionHeading
@@ -49,32 +62,48 @@ export default function Home() {
         </Container>
       </Section>
 
-      <Section variant="blush">
+      {/* About preview */}
+      <Section id="nosotros" variant="blush">
         <Container>
           <SectionHeading
-            align="left"
             eyebrow="Nuestra esencia"
             title="Un espacio para ti"
-            description="Un lugar dedicado a tu belleza y bienestar."
+            description="Creemos que el cuidado personal es una forma de conectar contigo misma."
           />
         </Container>
       </Section>
 
-      <Section variant="dark">
+      {/* Gallery preview */}
+      <Section id="galeria">
         <Container>
-          <div className="mb-8 text-center">
-            <Logo variant="dark" />
-          </div>
+          <SectionHeading
+            eyebrow="Inspiración"
+            title="Nuestra galería"
+            description="Descubre el estilo y la esencia de nuestro estudio."
+          />
+        </Container>
+      </Section>
 
+      {/* Contact preview */}
+      <Section id="contacto" variant="dark">
+        <Container>
           <SectionHeading
             theme="dark"
-            eyebrow="Contacto"
-            title="Te esperamos"
-            description="Descubre una nueva experiencia de cuidado personal."
+            eyebrow="Visítanos"
+            title="Reserva tu momento"
+            description="Estamos listas para brindarte una experiencia especial."
           />
 
           <div className="mt-8 text-center">
-            <Button variant="secondary" href="#inicio">
+            <p className="text-sm text-blush">
+              {siteConfig.contact.address}
+            </p>
+
+            <Button
+              href="#inicio"
+              variant="secondary"
+              className="mt-8"
+            >
               Volver al inicio
             </Button>
           </div>

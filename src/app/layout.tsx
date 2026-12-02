@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -28,12 +29,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body
-        className={`${cormorant.variable} ${manrope.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
-  );
+  <html lang="es">
+    <body
+      className={`${cormorant.variable} ${manrope.variable} antialiased`}
+    >
+      <Navbar />
+
+      {children}
+    </body>
+  </html>
+);
 }
