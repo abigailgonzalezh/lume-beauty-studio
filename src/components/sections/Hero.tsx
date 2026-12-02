@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -10,7 +7,6 @@ import { siteConfig } from "@/config/site";
 
 export function Hero() {
   const { hero, isDemo } = siteConfig;
-  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section
@@ -22,24 +18,13 @@ export function Hero() {
         <div className="grid w-full min-w-0 grid-cols-1 items-center gap-10 py-12 md:py-16 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-2 lg:gap-16 lg:py-12">
 
           {/* Hero content */}
-          <motion.div
-            initial={
-              prefersReducedMotion
-                ? false
-                : { opacity: 0, y: 20 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.7,
-              ease: "easeOut",
-            }}
-            className="w-full min-w-0 text-center lg:text-left"
-          >
+          <div className="w-full min-w-0 text-center lg:text-left">
+
             {/* Eyebrow */}
             <div className="flex items-center justify-center gap-3 lg:justify-start">
               <span
                 aria-hidden="true"
-                className="h-px w-8 bg-accent"
+                className="h-px w-8 shrink-0 bg-accent"
               />
 
               <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-muted">
@@ -93,23 +78,11 @@ export function Hero() {
                 Sitio web de demostración comercial.
               </p>
             )}
-          </motion.div>
+          </div>
 
           {/* Hero image */}
-          <motion.div
-            initial={
-              prefersReducedMotion
-                ? false
-                : { opacity: 0, y: 15 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.8,
-              delay: prefersReducedMotion ? 0 : 0.15,
-              ease: "easeOut",
-            }}
-            className="relative mx-auto w-full min-w-0 max-w-xl lg:max-w-none"
-          >
+          <div className="relative mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
+
             {/* Decorative background */}
             <div
               aria-hidden="true"
@@ -150,7 +123,7 @@ export function Hero() {
                 {siteConfig.name}
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </Container>
 
