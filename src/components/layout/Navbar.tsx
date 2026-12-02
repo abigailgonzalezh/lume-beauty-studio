@@ -42,7 +42,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-espresso/10 bg-background/95 backdrop-blur-md">
       <Container>
-        <div className="flex h-24 items-center justify-between gap-6">
+        <div className="flex h-20 w-full min-w-0 items-center justify-between gap-3 sm:gap-6 lg:h-24">
           {/* Logo */}
           <Logo className="shrink-0" />
 
@@ -79,7 +79,7 @@ export function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             onClick={() => setIsOpen((previous) => !previous)}
-            className="inline-flex size-11 items-center justify-center text-foreground lg:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center text-foreground lg:hidden"
           >
             {isOpen ? (
               <X size={26} aria-hidden="true" />

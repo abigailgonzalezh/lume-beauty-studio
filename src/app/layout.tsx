@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   title: "Lumé Beauty Studio | Belleza y bienestar",
   description:
     "Descubre nuestros servicios de uñas, pestañas, cejas y cuidado facial. Un espacio dedicado a tu belleza.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({

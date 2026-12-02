@@ -1,3 +1,4 @@
+import { Hero } from "@/components/sections/Hero";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -7,49 +8,8 @@ import { siteConfig } from "@/config/site";
 export default function Home() {
   return (
     <main>
-      {/* Hero preview */}
-      <Section
-        id="inicio"
-        className="flex min-h-[calc(100svh-6rem)] items-center"
-      >
-        <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="font-body text-xs font-semibold uppercase tracking-[0.35em] text-muted">
-              {siteConfig.name}
-            </span>
-
-            <h1 className="mt-8 font-heading text-6xl font-medium md:text-8xl">
-              Tu belleza,
-              <br />
-              <span className="italic">tu esencia.</span>
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-muted">
-              {siteConfig.description}
-            </p>
-
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Button href="#contacto" size="lg">
-                Reservar cita
-              </Button>
-
-              <Button
-                href="#servicios"
-                variant="outline"
-                size="lg"
-              >
-                Ver servicios
-              </Button>
-            </div>
-
-            {siteConfig.isDemo && (
-              <p className="mt-6 text-xs text-muted">
-                Demostración comercial
-              </p>
-            )}
-          </div>
-        </Container>
-      </Section>
+      {/* Hero */}
+      <Hero />
 
       {/* Services preview */}
       <Section id="servicios" variant="white">
