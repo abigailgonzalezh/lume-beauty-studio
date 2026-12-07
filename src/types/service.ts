@@ -4,6 +4,8 @@ export type ServiceCategory =
   | "brows"
   | "facials";
 
+export type ServiceFilter = "all" | ServiceCategory;
+
 export interface ServiceImage {
   src: string;
   alt: string;
