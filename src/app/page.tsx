@@ -4,8 +4,19 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
+import {
+  getAvailableServices,
+  getFeaturedServices,
+} from "@/data/services";
+
+import {
+  formatCurrency,
+  formatDuration,
+} from "@/lib/formatters";
 
 export default function Home() {
+  const availableServices = getAvailableServices();
+  const featuredServices = getFeaturedServices();
   return (
     <main>
       {/* Hero */}
@@ -19,8 +30,46 @@ export default function Home() {
             title="Nuestros servicios"
             description="Experiencias diseñadas para realzar tu belleza natural."
           />
+
+          <div className="mt-10">
+            <p className="mb-2 text-sm text-muted">
+              Servicios disponibles: {availableServices.length}
+            </p>
+
+            <p className="mb-6 text-sm text-muted">
+              Servicios destacados: {featuredServices.length}
+            </p>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {availableServices.map((service) => (
+                <div
+                  key={service.id}
+                  className="min-w-0 border border-espresso/10 p-5"
+                >
+                  <h3 className="font-heading text-2xl">
+                    {service.name}
+                  </h3>
+
+                  <p className="mt-3 text-sm text-muted">
+                    {formatDuration(service.duration)}
+                  </p>
+
+                  <p className="mt-2 font-semibold">
+                    {formatCurrency(service.price)} MXN
+                  </p>
+
+                  {service.featured && (
+                    <span className="mt-3 inline-block bg-blush px-3 py-1 text-xs">
+                      Destacado
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         </Container>
       </Section>
+
 
       {/* About preview */}
       <Section id="nosotros" variant="blush">
