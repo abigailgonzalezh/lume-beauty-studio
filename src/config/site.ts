@@ -39,6 +39,53 @@ export const siteConfig = {
   ],
 },
 
+about: {
+  eyebrow: "Nuestra esencia",
+
+  title: "Más que belleza,",
+
+  highlightedTitle: "una experiencia.",
+
+  paragraphs: [
+    "Creemos que el cuidado personal es una forma de conectar contigo misma. En Lumé Beauty Studio queremos ofrecerte un espacio donde puedas desconectarte de la rutina y dedicarte un momento especial.",
+
+    "Nuestra filosofía se basa en la atención personalizada, el cuidado en cada detalle y el respeto por tu belleza natural. Queremos que cada visita sea una experiencia de tranquilidad y bienestar.",
+  ],
+
+  image: {
+    src: "/images/about/studio-interior.webp",
+    alt: "Interior de un estudio de belleza con decoración elegante en tonos cálidos y naturales",
+  },
+
+  imageCaption: "Cada detalle importa.",
+
+  values: [
+    {
+      id: "personalized-care",
+      title: "Atención personalizada",
+      description:
+        "Cada experiencia se adapta a tus necesidades y preferencias.",
+    },
+    {
+      id: "attention-to-detail",
+      title: "Cuidado en cada detalle",
+      description:
+        "Una filosofía enfocada en la calidad y el cuidado personal.",
+    },
+    {
+      id: "wellness",
+      title: "Un espacio para tu bienestar",
+      description:
+        "Un ambiente pensado para disfrutar de un momento dedicado a ti.",
+    },
+  ],
+
+  action: {
+    label: "Reserva tu momento",
+    href: "#contacto",
+  },
+},
+
   contact: {
     phone: "",
     whatsapp: "",

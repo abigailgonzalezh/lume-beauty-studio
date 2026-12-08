@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
+import { About } from "@/components/sections/About";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -17,16 +18,8 @@ export default function Home() {
       {/* Services catalog */}
       <Services />
 
-      {/* About preview */}
-      <Section id="nosotros" variant="blush">
-        <Container>
-          <SectionHeading
-            eyebrow="Nuestra esencia"
-            title="Un espacio para ti"
-            description="Creemos que el cuidado personal es una forma de conectar contigo misma."
-          />
-        </Container>
-      </Section>
+      {/* About us */}
+      <About />
 
       {/* Gallery preview */}
       <Section id="galeria">
