@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
 import { About } from "@/components/sections/About";
 import { Gallery } from "@/components/sections/Gallery";
+import { Testimonials } from "@/components/sections/Testimonials";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -24,6 +25,9 @@ export default function Home() {
 
       {/* Gallery */}
       <Gallery />
+
+      {/* Testimonials */}
+      <Testimonials />
 
       {/* Contact preview */}
       <Section id="contacto" variant="dark">
