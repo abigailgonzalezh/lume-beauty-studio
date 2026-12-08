@@ -1,6 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
 import { About } from "@/components/sections/About";
+import { Gallery } from "@/components/sections/Gallery";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -21,16 +22,8 @@ export default function Home() {
       {/* About us */}
       <About />
 
-      {/* Gallery preview */}
-      <Section id="galeria">
-        <Container>
-          <SectionHeading
-            eyebrow="Inspiración"
-            title="Nuestra galería"
-            description="Descubre el estilo y la esencia de nuestro estudio."
-          />
-        </Container>
-      </Section>
+      {/* Gallery */}
+      <Gallery />
 
       {/* Contact preview */}
       <Section id="contacto" variant="dark">
