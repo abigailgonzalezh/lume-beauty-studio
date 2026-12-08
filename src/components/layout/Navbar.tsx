@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
 import { Menu, X } from "lucide-react";
 import {
   AnimatePresence,
@@ -18,9 +23,52 @@ export function Navbar() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  function closeMenu() {
-    setIsOpen(false);
+const pendingNavigation = useRef<string | null>(null);
+
+function handleMobileNavigation(
+  event: MouseEvent<HTMLAnchorElement>,
+  href: string
+) {
+  if (
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
   }
+
+  event.preventDefault();
+
+  pendingNavigation.current = href;
+
+  setIsOpen(false);
+}
+
+function handleMenuExit() {
+  const href = pendingNavigation.current;
+
+  if (!href) return;
+
+  pendingNavigation.current = null;
+
+  requestAnimationFrame(() => {
+    const section = document.getElementById(
+      href.slice(1)
+    );
+
+    if (!section) return;
+
+    if (window.location.hash !== href) {
+      window.history.pushState(null, "", href);
+    }
+
+    section.scrollIntoView({
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+      block: "start",
+    });
+  });
+}
 
   useEffect(() => {
     if (!isOpen) return;
@@ -92,7 +140,10 @@ export function Navbar() {
 
       {/* Mobile navigation */}
       <div id="mobile-navigation" className="lg:hidden">
-        <AnimatePresence initial={false}>
+        <AnimatePresence
+            initial={false}
+            onExitComplete={handleMenuExit}
+        >
           {isOpen && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
@@ -114,7 +165,9 @@ export function Navbar() {
                       <a
                         key={item.href}
                         href={item.href}
-                        onClick={closeMenu}
+                        onClick={(event) =>
+                            handleMobileNavigation(event, item.href)
+                        }
                         className="border-b border-espresso/10 py-4 font-body text-sm font-medium text-foreground transition-colors hover:text-muted"
                       >
                         {item.label}
@@ -124,11 +177,13 @@ export function Navbar() {
 
                   <Button
                     href="#contacto"
-                    onClick={closeMenu}
+                    onClick={(event) =>
+                    handleMobileNavigation(event, "#contacto")
+                    }
                     className="mt-6 w-full"
-                  >
-                    Reservar cita
-                  </Button>
+                    >
+                        Reservar cita
+                    </Button>
                 </nav>
               </Container>
             </motion.div>
