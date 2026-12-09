@@ -3,57 +3,17 @@ import { Services } from "@/components/sections/Services";
 import { About } from "@/components/sections/About";
 import { Gallery } from "@/components/sections/Gallery";
 import { Testimonials } from "@/components/sections/Testimonials";
-
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-
-import { siteConfig } from "@/config/site";
+import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
   return (
     <main>
-      {/* Hero */}
       <Hero />
-
-      {/* Services catalog */}
       <Services />
-
-      {/* About us */}
       <About />
-
-      {/* Gallery */}
       <Gallery />
-
-      {/* Testimonials */}
       <Testimonials />
-
-      {/* Contact preview */}
-      <Section id="contacto" variant="dark">
-        <Container>
-          <SectionHeading
-            theme="dark"
-            eyebrow="Visítanos"
-            title="Reserva tu momento"
-            description="Estamos listas para brindarte una experiencia especial."
-          />
-
-          <div className="mt-8 text-center">
-            <p className="text-sm text-blush">
-              {siteConfig.contact.address}
-            </p>
-
-            <Button
-              href="#inicio"
-              variant="secondary"
-              className="mt-8"
-            >
-              Volver al inicio
-            </Button>
-          </div>
-        </Container>
-      </Section>
+      <Contact />
     </main>
   );
 }

@@ -105,6 +105,55 @@ about: {
     sunday: "Domingo: Cerrado",
   },
 
+  booking: {
+  eyebrow: "Reserva tu momento",
+
+  title: "Tu próximo momento",
+
+  highlightedTitle: "empieza aquí.",
+
+  description:
+    "Regálate un espacio para conectar contigo. Selecciona tu servicio favorito y prepara tu próxima visita.",
+
+  formTitle: "Solicita tu cita",
+
+  formDescription:
+    "Completa los siguientes datos para preparar tu solicitud de reservación.",
+
+  timePreferences: [
+    {
+      value: "any",
+      label: "Cualquier horario",
+    },
+    {
+      value: "morning",
+      label: "Por la mañana",
+    },
+    {
+      value: "afternoon",
+      label: "Por la tarde",
+    },
+  ],
+
+  confirmationNote:
+    "La fecha y el horario solicitados están sujetos a confirmación de disponibilidad.",
+
+  whatsappMessage:
+    "¡Hola! Me gustaría solicitar una cita en Lumé Beauty Studio.",
+},
+
+whatsapp: {
+  enabled: true,
+
+  floatingButton: true,
+
+  defaultMessage:
+    "¡Hola! Me gustaría recibir información sobre los servicios de Lumé Beauty Studio.",
+
+  floatingButtonLabel:
+    "Contactar por WhatsApp",
+},
+
   navigation: [
     {
       label: "Inicio",
