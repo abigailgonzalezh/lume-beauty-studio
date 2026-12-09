@@ -17,6 +17,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
+import { usePathname } from "next/navigation";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,6 +25,12 @@ export function Navbar() {
   const prefersReducedMotion = useReducedMotion();
 
 const pendingNavigation = useRef<string | null>(null);
+
+const pathname = usePathname();
+
+function getNavigationHref(href: string) {
+  return pathname === "/" ? href : `/${href}`;
+}
 
 function handleMobileNavigation(
   event: MouseEvent<HTMLAnchorElement>,
@@ -35,6 +42,12 @@ function handleMobileNavigation(
     event.shiftKey ||
     event.altKey
   ) {
+    return;
+  }
+
+  if (pathname !== "/") {
+    pendingNavigation.current = null;
+    setIsOpen(false);
     return;
   }
 
@@ -102,7 +115,7 @@ function handleMenuExit() {
             {siteConfig.navigation.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={getNavigationHref(item.href)}
                 className="font-body text-sm font-medium text-foreground transition-colors hover:text-muted"
               >
                 {item.label}
@@ -164,7 +177,7 @@ function handleMenuExit() {
                     {siteConfig.navigation.map((item) => (
                       <a
                         key={item.href}
-                        href={item.href}
+                        href={getNavigationHref(item.href)}
                         onClick={(event) =>
                             handleMobileNavigation(event, item.href)
                         }
@@ -175,12 +188,12 @@ function handleMenuExit() {
                     ))}
                   </div>
 
-                  <Button
-                    href="#contacto"
-                    onClick={(event) =>
-                    handleMobileNavigation(event, "#contacto")
-                    }
-                    className="mt-6 w-full"
+                    <Button
+                        href={getNavigationHref("#contacto")}
+                        onClick={(event: MouseEvent<HTMLAnchorElement>) =>
+                            handleMobileNavigation(event, "#contacto")
+                        }
+                        className="mt-6 w-full"
                     >
                         Reservar cita
                     </Button>

@@ -154,6 +154,31 @@ whatsapp: {
     "Contactar por WhatsApp",
 },
 
+footer: {
+  navigationTitle: "Explora",
+
+  contactTitle: "Visítanos",
+
+  copyright: "Todos los derechos reservados.",
+
+  copyrightYear: 2026,
+
+  demoDisclaimer:
+    "Sitio web de demostración comercial. Lumé Beauty Studio es un negocio ficticio.",
+
+  privacy: {
+    label: "Aviso de privacidad",
+    href: "/aviso-de-privacidad",
+  },
+
+  developer: {
+    enabled: true,
+    label: "Diseño y desarrollo web",
+    name: "Abigail González",
+    href: "",
+  },
+},
+
   navigation: [
     {
       label: "Inicio",

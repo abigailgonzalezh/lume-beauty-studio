@@ -2,9 +2,14 @@ import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
 } from "react";
+
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "outline" | "secondary";
+type ButtonVariant =
+  | "primary"
+  | "outline"
+  | "secondary";
+
 type ButtonSize = "sm" | "md" | "lg";
 
 type SharedProps = {
@@ -14,16 +19,24 @@ type SharedProps = {
 };
 
 type NativeButtonProps = SharedProps &
-  ButtonHTMLAttributes<HTMLButtonElement> & {
+  Omit<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    keyof SharedProps
+  > & {
     href?: never;
   };
 
 type LinkButtonProps = SharedProps &
-  AnchorHTMLAttributes<HTMLAnchorElement> & {
+  Omit<
+    AnchorHTMLAttributes<HTMLAnchorElement>,
+    keyof SharedProps | "href"
+  > & {
     href: string;
   };
 
-type ButtonProps = NativeButtonProps | LinkButtonProps;
+type ButtonProps =
+  | NativeButtonProps
+  | LinkButtonProps;
 
 const variants: Record<ButtonVariant, string> = {
   primary:
@@ -40,14 +53,12 @@ const sizes: Record<ButtonSize, string> = {
   lg: "px-8 py-4 text-sm",
 };
 
-export function Button(props: ButtonProps) {
-  const {
-    variant = "primary",
-    size = "md",
-    className,
-  } = props;
-
-  const styles = cn(
+function getButtonStyles({
+  variant = "primary",
+  size = "md",
+  className,
+}: SharedProps): string {
+  return cn(
     "inline-flex items-center justify-center gap-2",
     "border font-body font-semibold uppercase tracking-widest",
     "transition-colors duration-300",
@@ -56,22 +67,41 @@ export function Button(props: ButtonProps) {
     sizes[size],
     className
   );
+}
 
+export function Button(
+  props: LinkButtonProps
+): React.JSX.Element;
+
+export function Button(
+  props: NativeButtonProps
+): React.JSX.Element;
+
+export function Button(props: ButtonProps) {
   if (props.href !== undefined) {
     const {
-      variant: _variant,
-      size: _size,
-      className: _className,
+      variant,
+      size,
+      className,
       ...anchorProps
     } = props;
 
-    return <a {...anchorProps} className={styles} />;
+    return (
+      <a
+        {...anchorProps}
+        className={getButtonStyles({
+          variant,
+          size,
+          className,
+        })}
+      />
+    );
   }
 
   const {
-    variant: _variant,
-    size: _size,
-    className: _className,
+    variant,
+    size,
+    className,
     type = "button",
     ...buttonProps
   } = props;
@@ -80,7 +110,11 @@ export function Button(props: ButtonProps) {
     <button
       {...buttonProps}
       type={type}
-      className={styles}
+      className={getButtonStyles({
+        variant,
+        size,
+        className,
+      })}
     />
   );
 }
