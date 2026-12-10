@@ -52,9 +52,9 @@ test("El botón demo queda separado de todos los controles del footer en cada an
 
 test("El botón demo cede su posición cuando el catálogo o el formulario pasan por debajo", async (checkPage) => {
   await checkPage({}, async (page) => {
+    await load(page, "/");
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
-      await load(page, "/");
       const collisions = await page.evaluate(async (label) => {
         const floating = document.querySelector('a[aria-label="' + label + '"]');
         const controls = [...document.querySelectorAll("main :is(a[href], button, input, select, textarea)")]
