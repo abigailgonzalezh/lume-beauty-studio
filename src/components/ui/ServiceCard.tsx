@@ -110,7 +110,7 @@ export function ServiceCard({
         {/* Booking button */}
         <Button
           href={getServiceBookingUrl(service)}
-          aria-label={`Reservar ${service.name}`}
+          aria-label={`Reservar servicio: ${service.name}`}
           className="mt-5 w-full"
         >
           Reservar servicio

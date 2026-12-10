@@ -2,6 +2,7 @@
 
 import {
   useState,
+  useSyncExternalStore,
   type FormEvent,
 } from "react";
 
@@ -57,6 +58,20 @@ const fieldStyles =
 const labelStyles =
   "font-body text-xs font-semibold text-foreground";
 
+function subscribeToBookingDate(onChange: () => void) {
+  const interval = window.setInterval(onChange, 60_000);
+  window.addEventListener("focus", onChange);
+
+  return () => {
+    window.clearInterval(interval);
+    window.removeEventListener("focus", onChange);
+  };
+}
+
+function getPrerenderedBookingDate() {
+  return undefined;
+}
+
 export function BookingForm({
   services,
 }: BookingFormProps) {
@@ -100,7 +115,11 @@ function BookingFields({
   const [errors, setErrors] =
     useState<BookingErrors>({});
 
-  const [minDate] = useState(() => getTodayDate());
+  const minDate = useSyncExternalStore(
+    subscribeToBookingDate,
+    getTodayDate,
+    getPrerenderedBookingDate
+  );
 
   const [isPrepared, setIsPrepared] =
     useState(false);

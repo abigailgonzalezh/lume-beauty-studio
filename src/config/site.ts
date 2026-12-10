@@ -106,6 +106,8 @@ about: {
   },
 
   booking: {
+  timeZone: "America/Mexico_City",
+
   eyebrow: "Reserva tu momento",
 
   title: "Tu próximo momento",

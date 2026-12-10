@@ -4,6 +4,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent,
 } from "react";
 import { Menu, X } from "lucide-react";
@@ -17,71 +18,93 @@ import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+
+type SectionNavigation = {
+  href: string;
+  focusHeading: boolean;
+};
+
+function revealSection(
+  { href, focusHeading }: SectionNavigation,
+  prefersReducedMotion: boolean | null
+) {
+  const section = document.getElementById(href.slice(1));
+  if (!section) return;
+
+  if (window.location.hash !== href) {
+    window.history.pushState(null, "", href);
+  }
+
+  if (focusHeading) {
+    const heading = section.querySelector<HTMLElement>("h1, h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  section.scrollIntoView({
+    behavior: prefersReducedMotion ? "instant" : "smooth",
+    block: "start",
+  });
+}
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const pendingNavigation = useRef<SectionNavigation | null>(null);
+  const incomingNavigation = useRef<SectionNavigation | null>(null);
+  const pathname = usePathname();
+  const router = useRouter();
 
-const pendingNavigation = useRef<string | null>(null);
+  function getNavigationHref(href: string) {
+    return pathname === "/" ? href : `/${href}`;
+  }
 
-const pathname = usePathname();
-
-function getNavigationHref(href: string) {
-  return pathname === "/" ? href : `/${href}`;
-}
-
-function handleMobileNavigation(
-  event: MouseEvent<HTMLAnchorElement>,
-  href: string
-) {
-  if (
-    event.ctrlKey ||
-    event.metaKey ||
-    event.shiftKey ||
-    event.altKey
+  function handleMobileNavigation(
+    event: MouseEvent<HTMLAnchorElement> | ReactKeyboardEvent<HTMLAnchorElement>,
+    href: string
   ) {
-    return;
-  }
+    const isKeyEvent = "key" in event;
+    if (isKeyEvent && event.key !== "Enter") return;
 
-  if (pathname !== "/") {
-    pendingNavigation.current = null;
-    setIsOpen(false);
-    return;
-  }
-
-  event.preventDefault();
-
-  pendingNavigation.current = href;
-
-  setIsOpen(false);
-}
-
-function handleMenuExit() {
-  const href = pendingNavigation.current;
-
-  if (!href) return;
-
-  pendingNavigation.current = null;
-
-  requestAnimationFrame(() => {
-    const section = document.getElementById(
-      href.slice(1)
-    );
-
-    if (!section) return;
-
-    if (window.location.hash !== href) {
-      window.history.pushState(null, "", href);
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
     }
 
-    section.scrollIntoView({
-      behavior: prefersReducedMotion ? "instant" : "smooth",
-      block: "start",
+    event.preventDefault();
+    pendingNavigation.current = { href, focusHeading: isKeyEvent || event.detail === 0 };
+    setIsOpen(false);
+  }
+
+  function handleMenuExit() {
+    const navigation = pendingNavigation.current;
+    if (!navigation) return;
+    pendingNavigation.current = null;
+
+    if (pathname !== "/") {
+      incomingNavigation.current = navigation;
+      router.push(getNavigationHref(navigation.href), { scroll: false });
+      return;
+    }
+
+    requestAnimationFrame(() => revealSection(navigation, prefersReducedMotion));
+  }
+
+  useEffect(() => {
+    if (pathname !== "/" || !incomingNavigation.current) return;
+
+    const frame = requestAnimationFrame(() => {
+      const navigation = incomingNavigation.current;
+      if (!navigation) return;
+      incomingNavigation.current = null;
+      revealSection(navigation, prefersReducedMotion);
     });
-  });
-}
+
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, prefersReducedMotion]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -125,7 +148,7 @@ function handleMenuExit() {
 
           {/* Desktop booking button */}
           <div className="hidden shrink-0 lg:block">
-            <Button href="#contacto">
+            <Button href={getNavigationHref("#contacto")}>
               Reservar cita
             </Button>
           </div>
@@ -181,6 +204,9 @@ function handleMenuExit() {
                         onClick={(event) =>
                             handleMobileNavigation(event, item.href)
                         }
+                        onKeyDown={(event) =>
+                            handleMobileNavigation(event, item.href)
+                        }
                         className="border-b border-espresso/10 py-4 font-body text-sm font-medium text-foreground transition-colors hover:text-muted"
                       >
                         {item.label}
@@ -191,6 +217,9 @@ function handleMenuExit() {
                     <Button
                         href={getNavigationHref("#contacto")}
                         onClick={(event: MouseEvent<HTMLAnchorElement>) =>
+                            handleMobileNavigation(event, "#contacto")
+                        }
+                        onKeyDown={(event) =>
                             handleMobileNavigation(event, "#contacto")
                         }
                         className="mt-6 w-full"

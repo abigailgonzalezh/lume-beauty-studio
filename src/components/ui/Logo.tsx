@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -11,8 +13,8 @@ export function Logo({
   className,
 }: LogoProps) {
   return (
-    <a
-      href="#inicio"
+    <Link
+      href="/#inicio"
       aria-label={`${siteConfig.name} - Inicio`}
       className={cn(
         "inline-flex flex-col items-center",
@@ -29,6 +31,6 @@ export function Logo({
       <span className="mt-1 font-body text-[9px] font-medium uppercase tracking-[0.35em]">
         Beauty Studio
       </span>
-    </a>
+    </Link>
   );
 }

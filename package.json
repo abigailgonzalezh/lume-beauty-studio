@@ -1,12 +1,17 @@
 {
   "name": "lume-beauty-studio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit --incremental false",
+    "test:unit": "tsc --project tests/tsconfig.booking.json --outDir .qa-cache/unit && node scripts/test-unit.mjs",
+    "test:e2e": "playwright test",
+    "test:performance": "node scripts/test-performance.mjs",
+    "qa": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -18,12 +23,14 @@
     "tailwind-merge": "^3.7.2"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "lighthouse": "13.8.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

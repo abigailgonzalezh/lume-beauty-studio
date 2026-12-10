@@ -1,3 +1,4 @@
+import { siteConfig } from "../config/site";
 import type { Service } from "@/types/service";
 
 import type {
@@ -15,25 +16,28 @@ export function getServiceBookingUrl(
   return `/?${params.toString()}#contacto`;
 }
 
-export function getTodayDate(): string {
-  const today = new Date();
+const businessDateFormatter = new Intl.DateTimeFormat("en", {
+  calendar: "iso8601",
+  numberingSystem: "latn",
+  timeZone: siteConfig.booking.timeZone,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 
-  const year = today.getFullYear();
-
-  const month = String(
-    today.getMonth() + 1
-  ).padStart(2, "0");
-
-  const day = String(
-    today.getDate()
-  ).padStart(2, "0");
+export function getTodayDate(now = new Date()): string {
+  const parts = businessDateFormatter.formatToParts(now);
+  const year = parts.find((part) => part.type === "year")?.value;
+  const month = parts.find((part) => part.type === "month")?.value;
+  const day = parts.find((part) => part.type === "day")?.value;
 
   return `${year}-${month}-${day}`;
 }
 
 export function validateBooking(
   request: BookingRequest,
-  services: readonly Service[]
+  services: readonly Service[],
+  now = new Date()
 ): BookingErrors {
   const errors: BookingErrors = {};
 
@@ -62,23 +66,25 @@ export function validateBooking(
       "Selecciona una fecha preferida.";
   } else {
     const date = new Date(
-      `${request.preferredDate}T12:00:00`
+      `${request.preferredDate}T00:00:00Z`
     );
 
     if (
       !/^\d{4}-\d{2}-\d{2}$/.test(
         request.preferredDate
       ) ||
-      Number.isNaN(date.getTime())
+      request.preferredDate.startsWith("0000-") ||
+      Number.isNaN(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== request.preferredDate
     ) {
       errors.preferredDate =
         "Selecciona una fecha válida.";
     } else if (
-      request.preferredDate < getTodayDate()
+      request.preferredDate < getTodayDate(now)
     ) {
       errors.preferredDate =
         "La fecha no puede ser anterior a hoy.";
-    } else if (date.getDay() === 0) {
+    } else if (date.getUTCDay() === 0) {
       errors.preferredDate =
         "El estudio permanece cerrado los domingos.";
     }

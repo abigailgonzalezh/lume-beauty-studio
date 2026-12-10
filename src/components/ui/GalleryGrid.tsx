@@ -22,16 +22,23 @@ export function GalleryGrid({
   const [activeIndex, setActiveIndex] = useState(0);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const activeImage = images[activeIndex];
 
-  function openGallery(index: number) {
+  function openGallery(index: number, trigger: HTMLButtonElement) {
+    triggerRef.current = trigger;
     setActiveIndex(index);
     dialogRef.current?.showModal();
   }
 
   function closeGallery() {
     dialogRef.current?.close();
+  }
+
+  function restoreGalleryFocus() {
+    triggerRef.current?.focus({ preventScroll: true });
+    triggerRef.current = null;
   }
 
   function showPrevious() {
@@ -61,9 +68,9 @@ export function GalleryGrid({
           <button
             key={image.id}
             type="button"
-            aria-label={`Ampliar imagen: ${image.title}`}
+            aria-label={`${image.category} ${image.title}. Ampliar imagen`}
             aria-haspopup="dialog"
-            onClick={() => openGallery(index)}
+            onClick={(event) => openGallery(index, event.currentTarget)}
             className="group relative aspect-square min-w-0 overflow-hidden bg-blush text-left"
           >
             <Image
@@ -94,6 +101,7 @@ export function GalleryGrid({
               <span className="font-body text-[10px] uppercase tracking-widest">
                 {image.category}
               </span>
+              {" "}
 
               <p className="mt-1 font-heading text-xl">
                 {image.title}
@@ -107,6 +115,7 @@ export function GalleryGrid({
       <dialog
         ref={dialogRef}
         aria-labelledby="gallery-dialog-title"
+        onClose={restoreGalleryFocus}
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") {
             event.preventDefault();
