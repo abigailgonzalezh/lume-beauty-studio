@@ -238,6 +238,10 @@ test("Todos los enlaces publicados funcionan con clic y Enter en móvil y escrit
             if (link.mobileMenu) await page.getByRole("button", { name: "Abrir menú" }).click();
             const locator = page.locator("a").nth(link.index - (mobile && !link.mobileMenu ? link.menuLinksBefore : 0));
             assert.equal(await locator.evaluate((anchor) => anchor.href), link.href, JSON.stringify(link));
+            if (page.url() === link.href) {
+              // A self-link must clear this fragment before its destination can match.
+              await page.evaluate(() => history.replaceState(history.state, "", "#qa-link-origin"));
+            }
             if (action === "click") await locator.click({ timeout: 5000 });
             else {
               await locator.focus();
